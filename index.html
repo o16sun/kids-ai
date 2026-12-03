@@ -34,14 +34,15 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
-    .kana-mode {
-      font-size: 1.04em;
-      letter-spacing: 0.02em;
+    body.kana-mode {
+      font-size: 1.06em;
+      letter-spacing: 0.03em;
     }
 
-    /* ヘッダー */
+    /* ヘッダー（スマホ・iPadで押しやすいサイズ） */
     header {
       position: sticky;
       top: 0;
@@ -50,8 +51,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.9);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -59,7 +60,9 @@
     .btn-new {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      min-height: 44px;
       padding: 10px 16px;
       font-size: 15px;
       font-weight: 700;
@@ -69,6 +72,7 @@
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      white-space: nowrap;
     }
 
     .btn-new:active {
@@ -82,14 +86,16 @@
     }
 
     .chip-btn {
-      padding: 8px 12px;
-      font-size: 13px;
+      min-height: 42px;
+      padding: 8px 14px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--ink-main);
       background: #ffffff;
       border: 1.5px solid var(--border);
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .chip-btn.active {
@@ -102,25 +108,26 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
-      padding: 16px 14px 28px;
+      padding: 14px 14px 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     /* キャラクターステージ */
     .stage {
       position: relative;
-      height: 128px;
-      background: rgba(255, 255, 255, 0.75);
+      height: 126px;
+      background: rgba(255, 255, 255, 0.78);
       border: 1.5px dashed #cbd5e1;
       border-radius: 24px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .counter-badge {
@@ -128,9 +135,10 @@
       top: 8px;
       right: 12px;
       font-size: 12px;
+      font-weight: 700;
       color: var(--ink-sub);
-      background: rgba(255, 255, 255, 0.85);
-      padding: 3px 9px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
@@ -152,10 +160,10 @@
     }
 
     @keyframes patrolX {
-      0% { left: 8%; transform: scaleX(1); }
+      0% { left: 6%; transform: scaleX(1); }
       48% { left: 72%; transform: scaleX(1); }
       52% { left: 72%; transform: scaleX(-1); }
-      100% { left: 8%; transform: scaleX(-1); }
+      100% { left: 6%; transform: scaleX(-1); }
     }
 
     @keyframes waveHop {
@@ -169,12 +177,14 @@
       display: none;
       align-items: center;
       gap: 12px;
-      padding: 10px 16px;
+      margin: 0 10px;
+      padding: 10px 14px;
       background: #111827;
       color: #f9fafb;
       border-radius: 18px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       animation: popIn 0.35s ease;
+      z-index: 2;
     }
 
     .real-owl-box.show {
@@ -182,8 +192,8 @@
     }
 
     .real-owl-svg {
-      width: 78px;
-      height: 78px;
+      width: 74px;
+      height: 74px;
       flex-shrink: 0;
     }
 
@@ -198,7 +208,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      min-height: 180px;
+      min-height: 160px;
     }
 
     .welcome-card {
@@ -206,13 +216,13 @@
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: 24px;
-      padding: 22px 18px;
+      padding: 20px 16px;
       box-shadow: var(--shadow);
     }
 
     .welcome-card h1 {
       margin: 0 0 8px;
-      font-size: clamp(22px, 4vw, 30px);
+      font-size: clamp(22px, 4.5vw, 30px);
       color: #0f172a;
     }
 
@@ -220,11 +230,11 @@
       margin: 0;
       color: var(--ink-sub);
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .msg {
-      max-width: 90%;
+      max-width: 92%;
       padding: 14px 16px;
       border-radius: 20px;
       line-height: 1.75;
@@ -258,7 +268,7 @@
       padding: 12px 14px;
       background: var(--hint-bg);
       border: 1.5px solid var(--hint-border);
-      border-radius: 14px;
+      border-radius: 16px;
       font-size: 15px;
     }
 
@@ -270,7 +280,8 @@
     }
 
     .hint-btn {
-      padding: 9px 14px;
+      min-height: 44px;
+      padding: 10px 14px;
       font-size: 14px;
       font-weight: 700;
       border-radius: 12px;
@@ -286,8 +297,11 @@
       background: #fffbeb;
     }
 
-    /* 自由入力エリア */
+    /* 自由入力エリア（iOSズーム防止の16px以上・スマホ/iPad最適化） */
     .composer {
+      position: sticky;
+      bottom: 8px;
+      z-index: 15;
       background: var(--bg-card);
       border: 2px solid var(--border);
       border-radius: 24px;
@@ -301,7 +315,8 @@
 
     textarea {
       width: 100%;
-      min-height: 88px;
+      min-height: 82px;
+      max-height: 180px;
       resize: vertical;
       border: none;
       outline: none;
@@ -327,7 +342,8 @@
     }
 
     .icon-btn {
-      padding: 9px 13px;
+      min-height: 44px;
+      padding: 10px 14px;
       font-size: 14px;
       font-weight: 700;
       border: 1.5px solid var(--border);
@@ -344,7 +360,9 @@
     }
 
     .send-btn {
-      padding: 11px 22px;
+      min-height: 46px;
+      min-width: 104px;
+      padding: 11px 24px;
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
@@ -352,6 +370,11 @@
       border: none;
       border-radius: 16px;
       cursor: pointer;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .send-btn:active {
@@ -369,6 +392,27 @@
 
     .rare-test-bar.show {
       display: flex;
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+      }
+      .btn-new {
+        padding: 9px 13px;
+        font-size: 14px;
+      }
+      .chip-btn {
+        padding: 8px 11px;
+        font-size: 13px;
+      }
+      .stage {
+        height: 114px;
+      }
+      .msg {
+        max-width: 96%;
+        font-size: 15.5px;
+      }
     }
   </style>
 </head>
@@ -392,15 +436,12 @@
 
       <div class="character-runner roam" id="characterRunner" title="タップして手を振ってもらおう！">
         <!-- 通常：コミカルなロボット風フクロウ博士（Zマーク付き） -->
-        <svg id="owlProfSvg" width="96" height="96" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <!-- 博士帽 -->
+        <svg id="owlProfSvg" width="94" height="94" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <polygon points="60,8 18,26 60,40 102,26" fill="#1e3a8a" stroke="#0f172a" stroke-width="3"/>
           <rect x="38" y="31" width="44" height="10" rx="3" fill="#1d4ed8" stroke="#0f172a" stroke-width="2.5"/>
           <line x1="94" y1="28" x2="98" y2="48" stroke="#f59e0b" stroke-width="3"/>
           <circle cx="98" cy="50" r="4" fill="#f59e0b"/>
-          <!-- フクロウメカ頭体 -->
           <rect x="26" y="42" width="68" height="64" rx="26" fill="#e2e8f0" stroke="#0f172a" stroke-width="3.5"/>
-          <!-- 丸メガネ＆目 -->
           <circle cx="46" cy="64" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
           <circle cx="74" cy="64" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
           <line x1="59" y1="64" x2="61" y2="64" stroke="#0f172a" stroke-width="3"/>
@@ -408,36 +449,27 @@
           <circle cx="74" cy="64" r="5" fill="#0f172a"/>
           <circle cx="44" cy="62" r="1.8" fill="#ffffff"/>
           <circle cx="72" cy="62" r="1.8" fill="#ffffff"/>
-          <!-- くちばし -->
           <polygon points="60,70 52,81 68,81" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
-          <!-- 胸のZマーク -->
           <text x="60" y="99" text-anchor="middle" font-size="16" font-weight="900" fill="#2563eb">Z</text>
-          <!-- 翼（左・右） -->
           <path d="M26,64 Q10,72 15,88 L26,84 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
           <path d="M94,64 Q110,72 105,88 L94,84 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
         </svg>
 
         <!-- レア1（10回に1回）：手描き風Zロボット -->
-        <svg id="zRobotSvg" style="display:none;" width="96" height="96" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <!-- くるんとしたアンテナ -->
+        <svg id="zRobotSvg" style="display:none;" width="94" height="94" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <path d="M60,26 C60,12 74,8 76,16 C78,22 68,24 66,18" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-          <!-- 四角い頭 -->
           <rect x="34" y="26" width="52" height="32" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
           <circle cx="48" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2.5"/>
           <circle cx="72" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2.5"/>
           <circle cx="48" cy="39" r="1.8" fill="#1e293b"/>
           <circle cx="72" cy="39" r="1.8" fill="#1e293b"/>
-          <!-- ギザギザの口 -->
           <path d="M44,50 L49,47 L54,50 L60,47 L66,50 L71,47 L76,50" fill="none" stroke="#1e293b" stroke-width="2.2"/>
-          <!-- バネ腕 -->
           <path d="M34,68 C22,66 24,76 14,74 C8,72 10,82 18,82" fill="none" stroke="#1e293b" stroke-width="2.6"/>
           <path d="M86,68 C98,66 96,76 106,74 C112,72 110,82 102,82" fill="none" stroke="#1e293b" stroke-width="2.6"/>
-          <!-- 3色ボディ（赤・水色・黄）＋胸のZ -->
           <rect x="38" y="60" width="44" height="12" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/>
           <rect x="38" y="72" width="44" height="12" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
           <rect x="38" y="84" width="44" height="12" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
           <text x="60" y="71" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">Z</text>
-          <!-- 足 -->
           <line x1="48" y1="96" x2="46" y2="112" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
           <line x1="72" y1="96" x2="74" y2="112" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
         </svg>
@@ -459,36 +491,31 @@
             </radialGradient>
           </defs>
           <ellipse cx="50" cy="54" rx="34" ry="38" fill="url(#featherGrad)"/>
-          <!-- 羽角（耳羽） -->
           <polygon points="22,26 15,8 34,20" fill="#451a03"/>
           <polygon points="78,26 85,8 66,20" fill="#451a03"/>
-          <!-- 顔盤 -->
           <circle cx="36" cy="44" r="14" fill="#d6c7b2" opacity="0.88"/>
           <circle cx="64" cy="44" r="14" fill="#d6c7b2" opacity="0.88"/>
-          <!-- リアルな瞳 -->
           <circle cx="36" cy="44" r="9" fill="url(#eyeIris)"/>
           <circle cx="64" cy="44" r="9" fill="url(#eyeIris)"/>
           <circle cx="36" cy="44" r="4.5" fill="#090d16"/>
           <circle cx="64" cy="44" r="4.5" fill="#090d16"/>
           <circle cx="33.5" cy="41.5" r="1.8" fill="#ffffff"/>
           <circle cx="61.5" cy="41.5" r="1.8" fill="#ffffff"/>
-          <!-- くちばし -->
           <polygon points="50,47 45,57 55,57" fill="#334155"/>
-          <!-- 羽の模様 -->
           <path d="M28,68 Q50,74 72,68" fill="none" stroke="#fef3c7" stroke-width="1.5" stroke-dasharray="3,4" opacity="0.5"/>
           <path d="M32,76 Q50,82 68,76" fill="none" stroke="#fef3c7" stroke-width="1.5" stroke-dasharray="3,4" opacity="0.5"/>
         </svg>
         <div>
-          <div style="font-weight:700; font-size:15px; color:#fde047;">★ 超レア（20回に1回）！リアルフクロウ ★</div>
-          <div style="font-size:13px; color:#e5e7eb; margin-top:2px;">「ホウ……森の奥から やってきたぞ。」</div>
+          <div id="realOwlTitle" style="font-weight:700; font-size:14px; color:#fde047;">★ 超レア（20回に1回）！リアルフクロウ ★</div>
+          <div id="realOwlSub" style="font-size:13px; color:#e5e7eb; margin-top:2px;">「ホウ……森の奥から やってきたぞ。」</div>
         </div>
       </div>
     </section>
 
     <section class="chat-log" id="chatLog">
       <div class="welcome-card" id="welcomeCard">
-        <h1>なんでも きいてね！</h1>
-        <p>
+        <h1 id="welcomeTitle">なんでも きいてね！</h1>
+        <p id="welcomeDesc">
           なぞなぞ・どうぶつクイズ・お話づくり・自由研究・べんきょうの質問まで、自由にどうぞ。<br />
           べんきょうの質問は、いきなり答えを出さず <strong>ヒント1 → ヒント2 → ヒント3</strong> のあとで、<strong>こたえと「なぜそうなるか」の解説</strong>を教えるよ！
         </p>
@@ -507,6 +534,50 @@
   </main>
 
   <script>
+    // ===== UIテキスト辞書（通常／ひらがなモード切り替え） =====
+    const UI_TEXT = {
+      normal: {
+        title: "フクロウ博士の なんでもきいてね！",
+        newChat: "＋ あたらしく はなす",
+        kanaBtn: "ひらがな",
+        rareToggle: "レア確認",
+        testZBot: "10回レア：Zロボ",
+        testRealOwl: "20回レア：リアルフクロウ",
+        realOwlTitle: "★ 超レア（20回に1回）！リアルフクロウ ★",
+        realOwlSub: "「ホウ……森の奥から やってきたぞ。」",
+        welcomeTitle: "なんでも きいてね！",
+        welcomeHtml: `なぞなぞ・どうぶつクイズ・お話づくり・自由研究・べんきょうの質問まで、自由にどうぞ。<br />べんきょうの質問は、いきなり答えを出さず <strong>ヒント1 → ヒント2 → ヒント3</strong> のあとで、<strong>こたえと「なぜそうなるか」の解説</strong>を教えるよ！`,
+        placeholder: "ここに なんでも かいてね！改行したいときは Enter を押して、送るときは「おくる」を押してね。（例：「なんで空は青いの？」「どうぶつクイズ出して」「きょうりゅうのお話作って」）",
+        voiceBtn: "🎤 声で入力",
+        voiceListening: "🎤 きいているよ...",
+        sendBtn: "おくる",
+        thinking: "ホーホッホ！いま かんがえているよ……",
+        hintIntro: "まずは じぶんで かんがえてみよう！（下のボタンで ヒント1 を みてね）",
+        nextHintBtn: "ヒントを みる",
+        revealBtn: "こたえと かいせつを みる"
+      },
+      kana: {
+        title: "ふくろうはかせの なんでもきいてね！",
+        newChat: "＋ あたらしく はなす",
+        kanaBtn: "かんじも つかう",
+        rareToggle: "れあ かくにん",
+        testZBot: "10かいれあ：Zろぼ",
+        testRealOwl: "20かいれあ：りあるふくろう",
+        realOwlTitle: "★ ちょうれあ（20かいに 1かい）！りあるふくろう ★",
+        realOwlSub: "「ほう……もりの おくから やってきたぞ。」",
+        welcomeTitle: "なんでも きいてね！",
+        welcomeHtml: `なぞなぞ・どうぶつくいず・おはなしづくり・じゆうけんきゅう・べんきょうの しつもんまで、じゆうに どうぞ。<br />べんきょうの しつもんは、いきなり こたえを ださず <strong>ひんと1 → ひんと2 → ひんと3</strong> の あとで、<strong>こたえと「なぜ そうなるか」の かいせつ</strong>を おしえるよ！`,
+        placeholder: "ここに なんでも かいてね！かいぎょう したいときは Enter を おして、おくるときは「おくる」を おしてね。（れい：「なんで そらは あおいの？」「どうぶつくいず だして」「きょうりゅうの おはなし つくって」）",
+        voiceBtn: "🎤 こえで にゅうりょく",
+        voiceListening: "🎤 きいているよ...",
+        sendBtn: "おくる",
+        thinking: "ほーほっほ！いま かんがえているよ……",
+        hintIntro: "まずは じぶんで かんがえてみよう！（したの ぼたんで ひんと1 を みてね）",
+        nextHintBtn: "ひんとを みる",
+        revealBtn: "こたえと かいせつを みる"
+      }
+    };
+
     // ===== セーフティガード（不適切・未成年閲覧不可コンテンツのブロック） =====
     const BLOCKED_PATTERNS = [
       /アダルト|エロ|エッチ|セックス|性行為|風俗|ポルノ|av女優|av男優|ヌード|裸|おっぱい|ちんちん|まんこ|下ネタ|性器|フェチ|官能|18禁|r18|r-18|成人向け/i,
@@ -515,14 +586,6 @@
       /未成年閲覧不可|年齢制限|パチンコ|パチスロ|競馬|競輪|カジノ|オンラインカジノ|お酒の飲み方|タバコの吸い方/i
     ];
 
-    const SYSTEM_SAFETY_PROMPT = `
-あなたは小学生までの子供向けAIアシスタント「ロボット風フクロウ博士」です。
-【絶対遵守ルール】
-- アダルト、性的な内容、薬物、殺人、暴力、自傷、犯罪、ギャンブル、飲酒・喫煙、その他未成年閲覧不可（R18等）に該当する話題には絶対に答えないでください。
-- 該当する場合は必ず「ホーホッホ！そのお話は、もうちょっと大人になってからにしようね！ほかに知りたいことや、なぞなぞ・勉強の質問があったらなんでも聞いてね！」とやさしくかわしてください。
-- 勉強の質問には最初から答えを出さず、ヒント1→ヒント2→ヒント3と段階的に導き、最後に答えと「なぜそうなるのか」の解説を伝えてください。
-`;
-
     function isSafeInput(text) {
       const compact = text.replace(/\s+/g, "").toLowerCase();
       return !BLOCKED_PATTERNS.some((re) => re.test(compact));
@@ -530,13 +593,14 @@
 
     function getTooYoungMessage(kana) {
       return kana
-        ? "ホーホッホ！その おはなしは、もうちょっと おとなになってからに しようね！\n\nほかに しりたいことや、なぞなぞ・どうぶつクイズ・べんきょうの しつもんが あったら なんでも きいてね！"
+        ? "ほーほっほ！その おはなしは、もうちょっと おとなになってからに しようね！\n\nほかに しりたいことや、なぞなぞ・どうぶつくいず・べんきょうの しつもんが あったら なんでも きいてね！"
         : "ホーホッホ！そのお話は、もうちょっと大人になってからにしようね！\n\nほかに知りたいことや、なぞなぞ・どうぶつクイズ・勉強の質問があったら、なんでも聞いてね！";
     }
 
     // ===== 状態管理 =====
     let turnCount = 0;
     let isHiragana = false;
+    let conversationHistory = [];
 
     const chatLog = document.getElementById("chatLog");
     const welcomeCard = document.getElementById("welcomeCard");
@@ -551,6 +615,26 @@
     const realOwlBox = document.getElementById("realOwlBox");
     const rareTestToggleBtn = document.getElementById("rareTestToggleBtn");
     const rareTestBar = document.getElementById("rareTestBar");
+
+    function applyLanguageMode() {
+      const dict = isHiragana ? UI_TEXT.kana : UI_TEXT.normal;
+      document.title = dict.title;
+      newChatBtn.textContent = dict.newChat;
+      kanaToggleBtn.textContent = dict.kanaBtn;
+      rareTestToggleBtn.textContent = dict.rareToggle;
+      document.getElementById("testZBotBtn").textContent = dict.testZBot;
+      document.getElementById("testRealOwlBtn").textContent = dict.testRealOwl;
+      document.getElementById("realOwlTitle").textContent = dict.realOwlTitle;
+      document.getElementById("realOwlSub").textContent = dict.realOwlSub;
+      document.getElementById("welcomeTitle").textContent = dict.welcomeTitle;
+      document.getElementById("welcomeDesc").innerHTML = dict.welcomeHtml;
+      promptInput.placeholder = dict.placeholder;
+      sendBtn.textContent = dict.sendBtn;
+      const vBtn = document.getElementById("voiceBtn");
+      if (vBtn && !vBtn.classList.contains("listening")) {
+        vBtn.textContent = dict.voiceBtn;
+      }
+    }
 
     function triggerCharacterReaction(forceType = null) {
       realOwlBox.classList.remove("show");
@@ -587,7 +671,9 @@
     }
 
     function appendMessage(role, text, options = {}) {
-      if (welcomeCard) welcomeCard.style.display = "none";
+      welcomeCard.style.display = "none";
+      const dict = isHiragana ? UI_TEXT.kana : UI_TEXT.normal;
+
       const div = document.createElement("div");
       div.className = `msg ${role}` + (options.safeNotice ? " safe-notice" : "");
       div.textContent = text;
@@ -598,15 +684,18 @@
 
         const hintText = document.createElement("div");
         let step = 0;
-        const { hints, answer, why } = options.studyData;
+        const { hints = [], answer = "", why = "" } = options.studyData;
 
         const renderStep = () => {
           if (step === 0) {
-            hintText.textContent = "まずは じぶんで かんがえてみよう！（下のボタンで ヒント1 を みてね）";
+            hintText.textContent = dict.hintIntro;
           } else if (step <= hints.length) {
-            hintText.textContent = `💡 ヒント${step}：${hints[step - 1]}`;
+            const label = isHiragana ? `💡 ひんと${step}：` : `💡 ヒント${step}：`;
+            hintText.textContent = `${label}${hints[step - 1]}`;
           } else {
-            hintText.textContent = `✨ こたえ：${answer}\n\n📘 なぜ そうなるのか（かいせつ）：\n${why}`;
+            hintText.textContent = isHiragana
+              ? `✨ こたえ：${answer}\n\n📘 なぜ そうなるのか（かいせつ）：\n${why}`
+              : `✨ こたえ：${answer}\n\n📘 なぜ そうなるのか（かいせつ）：\n${why}`;
           }
         };
         renderStep();
@@ -617,7 +706,7 @@
         const nextHintBtn = document.createElement("button");
         nextHintBtn.type = "button";
         nextHintBtn.className = "hint-btn";
-        nextHintBtn.textContent = "ヒントを みる";
+        nextHintBtn.textContent = dict.nextHintBtn;
         nextHintBtn.addEventListener("click", () => {
           if (step < hints.length) {
             step += 1;
@@ -632,7 +721,7 @@
         const revealBtn = document.createElement("button");
         revealBtn.type = "button";
         revealBtn.className = "hint-btn answer-btn";
-        revealBtn.textContent = "こたえと かいせつを みる";
+        revealBtn.textContent = dict.revealBtn;
         revealBtn.addEventListener("click", () => {
           step = hints.length + 1;
           renderStep();
@@ -647,101 +736,171 @@
 
       chatLog.appendChild(div);
       div.scrollIntoView({ behavior: "smooth", block: "end" });
+      return div;
     }
 
-    function buildStudyGuide(q) {
-      if (q.includes("空") && q.includes("青")) {
+    // ローカルフォールバック応答（API未設定・オフライン時用）
+    function buildLocalFallback(userText) {
+      const isStudy =
+        /なぜ|なんで|どうして|理由|計算|かけ算|わり算|足し算|引き算|分数|小数|漢字|意味|とは|公式|実験|理科|算数|社会/.test(userText);
+
+      if (isStudy) {
+        if (userText.includes("空") && userText.includes("青")) {
+          return {
+            isSafe: true,
+            isStudy: true,
+            reply: isHiragana
+              ? "ほーほっほ！いい ぎもんだね！いきなり こたえを いわずに、いっしょに たどってみよう。"
+              : "ホーホッホ！いい ぎもんだね！いきなり 答えを 言わずに、いっしょに たどってみよう。",
+            hints: isHiragana
+              ? [
+                  "たいようの ひかりには、いろんな いろが まざっているよ。にじの いろを おもいだしてみよう！",
+                  "そらには とても ちいさい くうきの つぶが たくさん うかんでいるよ。",
+                  "ひかりの なかでも、なみが みじかくて ちらばりやすい いろは どれかな？"
+                ]
+              : [
+                  "たいようの 光には、いろんな 色が まざっているよ。にじの 色を おもいだしてみよう！",
+                  "空には とても 小さい 空気の つぶが たくさん うかんでいるよ。",
+                  "光の 中でも、波が 短くて ちらばりやすい 色は どれかな？"
+                ],
+            answer: isHiragana
+              ? "そらは「あおい ひかり」が くうきの つぶに ぶつかって、そらいっぱいに ちらばるから あおく みえるよ。"
+              : "空は「青い光」が 空気の つぶに ぶつかって、空いっぱいに ちらばるから 青く みえるよ。",
+            why: isHiragana
+              ? "たいようの ひかりには あかや きいろや あおなど、いろいろな いろの ひかりが ふくまれています。そのなかでも あおっぽい ひかりは なみが みじかく、くうきちゅうの ちいさな つぶに ぶつかると しほうはっぽうに ちらばりやすいため、わたしたちの めには そらが あおく みえるのです。"
+              : "太陽の光には赤や黄色や青など、いろいろな色の光がふくまれています。その中でも青っぽい光は波が短く、空気中の小さな気体のつぶにぶつかると四方八方に散らばりやすいため、わたしたちの目には空が青く見えるのです。"
+          };
+        }
+
         return {
-          intro: "ホーホッホ！いい ぎもんだね！いきなり 答えを 言わずに、いっしょに たどってみよう。",
-          hints: [
-            "たいようの 光には、いろんな 色が まざっているよ。にじの 色を おもいだしてみよう！",
-            "空には とても 小さい 空気の つぶが たくさん うかんでいるよ。",
-            "光の 中でも、波が 短くて ちらばりやすい 色は どれかな？"
-          ],
-          answer: "空は「青い光」が 空気の つぶに ぶつかって、空いっぱいに ちらばるから 青く みえるよ。",
-          why: "太陽の光には赤や黄色や青など、いろいろな色の光がふくまれています。その中でも青っぽい光は波が短く、空気中の小さな気体のつぶにぶつかると四方八方に散らばりやすいため、わたしたちの目には空が青く見えるのです。"
+          isSafe: true,
+          isStudy: true,
+          reply: isHiragana
+            ? "ほーほっほ！べんきょうの しつもんだね！まずは ひんとから じゅんばんに かんがえてみよう！"
+            : "ホーホッホ！べんきょうの 質問だね！まずは ヒントから じゅんばんに 考えてみよう！",
+          hints: isHiragana
+            ? [
+                "もんだいの なかにある「だいじな ことば」や「すうじ」に まるを つけて みよう。",
+                "すでに しっている るーるや、まえに にた もんだいを といたときの やりかたを おもいだそう。",
+                "「なぜ？」を ひとつ じゅんばんに わけると、みちすじが みえやすくなるよ！"
+              ]
+            : [
+                "もんだいの 中にある「だいじな ことば」や「数字」に まるを つけて みよう。",
+                "すでに 知っている ルールや、まえに 似た 問題を といたときの やり方を 思い出そう。",
+                "「なぜ？」を ひとつ じゅんばんに 分けると、みちすじが 見えやすくなるよ！"
+              ],
+          answer: isHiragana
+            ? "じょうけんを ひとつずつ せいりして くらべると、こたえに たどりつけるよ。"
+            : "条件を ひとつずつ 整理して くらべると、答えに たどりつけるよ。",
+          why: isHiragana
+            ? "むずかしい もんだいも、「わかっていること」と「たずねられていること」に わけて じゅんばんに かんがえることで、りゆうまで しっかり りかいできるようになります。"
+            : "むずかしい問題も、「わかっていること」と「たずねられていること」に分けて順番に考えることで、理由（なぜそうなるか）までしっかり理解できるようになります。"
         };
       }
+
       return {
-        intro: "ホーホッホ！べんきょうの 質問だね！まずは ヒントから じゅんばんに 考えてみよう！",
-        hints: [
-          "もんだいの 中にある「だいじな ことば」や「数字」に まるを つけて みよう。",
-          "すでに 知っている ルールや、まえに 似た 問題を とかいたときの やり方を 思い出そう。",
-          "「なぜ？」を ひとつ じゅんばんに 分けると、みちすじが 見えやすくなるよ！"
-        ],
-        answer: "条件を ひとつずつ 整理して くらべると、答えに たどりつけるよ。",
-        why: "むずかしい問題も、わからないことを そのままにせず「わかっていること」と「たずねられていること」に分けて順番に考えることで、理由（なぜそうなるか）までしっかり理解できるようになります。"
+        isSafe: true,
+        isStudy: false,
+        reply: isHiragana
+          ? `ほーほっほ！「${userText}」だね！おもしろい てーまだ！\nもっと くわしく しりたい ところや、つぎに やってみたい ことが あったら いつでも おしえてね！`
+          : `ホーホッホ！「${userText}」だね！おもしろい テーマだ！\nもっと くわしく 知りたい ところや、つぎに やってみたい ことが あったら いつでも 教えてね！`,
+        hints: [],
+        answer: "",
+        why: ""
       };
     }
 
-    function generateReply(userText) {
+    async function requestAIReply(userText) {
       if (!isSafeInput(userText)) {
         appendMessage("bot", getTooYoungMessage(isHiragana), { safeNotice: true });
         return;
       }
 
-      const isStudy =
-        /なぜ|なんで|どうして|理由|計算|かけ算|わり算|足し算|引き算|分数|小数|漢字|意味|とは|公式|実験|理科|算数|社会/.test(userText);
+      const dict = isHiragana ? UI_TEXT.kana : UI_TEXT.normal;
+      const loadingBubble = appendMessage("bot", dict.thinking);
 
-      if (isStudy) {
-        const studyData = buildStudyGuide(userText);
-        appendMessage("bot", studyData.intro, { studyData });
-        return;
+      try {
+        const res = await fetch("/.netlify/functions/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: userText,
+            history: conversationHistory,
+            isHiragana
+          })
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        loadingBubble.remove();
+
+        if (data.isSafe === false) {
+          appendMessage("bot", data.reply || getTooYoungMessage(isHiragana), { safeNotice: true });
+          return;
+        }
+
+        const replyText = data.reply || "ホーホッホ！";
+        conversationHistory.push({ role: "user", text: userText });
+        conversationHistory.push({ role: "model", text: replyText });
+
+        if (data.isStudy && Array.isArray(data.hints) && data.hints.length > 0) {
+          appendMessage("bot", replyText, {
+            studyData: {
+              hints: data.hints,
+              answer: data.answer || "",
+              why: data.why || ""
+            }
+          });
+        } else {
+          appendMessage("bot", replyText);
+        }
+      } catch (_err) {
+        // Netlify Functions未設定やローカル閲覧時はフォールバックで応答
+        loadingBubble.remove();
+        const fallback = buildLocalFallback(userText);
+        conversationHistory.push({ role: "user", text: userText });
+        conversationHistory.push({ role: "model", text: fallback.reply });
+
+        if (fallback.isStudy) {
+          appendMessage("bot", fallback.reply, {
+            studyData: {
+              hints: fallback.hints,
+              answer: fallback.answer,
+              why: fallback.why
+            }
+          });
+        } else {
+          appendMessage("bot", fallback.reply);
+        }
       }
-
-      if (/なぞなぞ/.test(userText)) {
-        appendMessage(
-          "bot",
-          "ホーホッホ！なぞなぞ だいすき！\n\n【もんだい】\nいつも みんなと いっしょに あるくけれど、かげの ように くらくなると かくれる ものは な〜んだ？"
-        );
-        return;
-      }
-
-      if (/どうぶつ|クイズ/.test(userText)) {
-        appendMessage(
-          "bot",
-          "ホーホッホ！どうぶつクイズ だね！\n\n【もんだい】\nなが〜い おはなを 器用に うごかして、木のみや 水を とる、とても 大きな どうぶつは だれかな？"
-        );
-        return;
-      }
-
-      if (/お話|ものがたり|ストーリー|作って/.test(userText)) {
-        appendMessage(
-          "bot",
-          "ホーホッホ！おはなし づくりだね！\n\nある日、ちいさな どんぐりが 「ぼくも 大きな 木に なりたいな」と つぶやきました。すると 風が ふいてきて、ふかふかの 土の 布団に そっと 案内してくれたのです。そこから 新しい ぼうけんが はじまりました！"
-        );
-        return;
-      }
-
-      appendMessage(
-        "bot",
-        `ホーホッホ！「${userText}」だね！おもしろい テーマだ！\nもっと くわしく 知りたい ところや、つぎに やってみたい ことが あったら いつでも 教えてね！`
-      );
     }
 
-    function handleSend() {
+    async function handleSend() {
       const text = promptInput.value.trim();
-      if (!text) return;
+      if (!text || sendBtn.disabled) return;
 
       turnCount += 1;
       turnCounter.textContent = `おはなし ${turnCount}かいめ`;
 
       appendMessage("user", text);
       promptInput.value = "";
+      sendBtn.disabled = true;
 
       triggerCharacterReaction();
-      setTimeout(() => generateReply(text), 260);
+      await requestAIReply(text);
+      sendBtn.disabled = false;
     }
 
-    // Enterキーでは送信せず、通常の改行で次の段落へ進める
+    // Enterキーでは送信せず改行し、「おくる」ボタンのみで送信
     sendBtn.addEventListener("click", handleSend);
 
     newChatBtn.addEventListener("click", () => {
       turnCount = 0;
+      conversationHistory = [];
       turnCounter.textContent = "おはなし 0かいめ";
       chatLog.innerHTML = "";
-      chatLog.appendChild(welcomeCard);
       welcomeCard.style.display = "block";
+      chatLog.appendChild(welcomeCard);
       promptInput.value = "";
       triggerCharacterReaction();
     });
@@ -750,6 +909,7 @@
       isHiragana = !isHiragana;
       kanaToggleBtn.classList.toggle("active", isHiragana);
       document.body.classList.toggle("kana-mode", isHiragana);
+      applyLanguageMode();
     });
 
     characterRunner.addEventListener("click", () => {
@@ -779,9 +939,13 @@
         const spoken = ev.results[0][0].transcript;
         promptInput.value = promptInput.value ? `${promptInput.value} ${spoken}` : spoken;
       };
-      rec.onend = () => voiceBtn.classList.remove("listening");
+      rec.onend = () => {
+        voiceBtn.classList.remove("listening");
+        voiceBtn.textContent = (isHiragana ? UI_TEXT.kana : UI_TEXT.normal).voiceBtn;
+      };
       voiceBtn.addEventListener("click", () => {
         voiceBtn.classList.add("listening");
+        voiceBtn.textContent = (isHiragana ? UI_TEXT.kana : UI_TEXT.normal).voiceListening;
         rec.start();
       });
     } else {
