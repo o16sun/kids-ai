@@ -13,10 +13,10 @@ const SYSTEM_SAFETY_PROMPT = `
   ・「空間」は「くうかん」（「くんかん」ではない）
 - 読み仮名をつけるときは、必ず正しい読みになっているか頭の中で確認してから書いてください。
 
-【勉強の質問への答え方】
-- 勉強・理科・算数・国語・社会・自由研究・科学の疑問などの質問には、いきなり答えを出さないでください。
-- まず導入メッセージ（reply）のあと、hints配列に3段階のヒントを入れ、最後に answer（こたえ）と why（なぜそうなるのかの解説）をわかりやすくまとめてください。
+【isStudy と 3段階ヒントの使い分け】
+- 「isStudy: true」にするのは、理科・算数・国語・社会・自由研究・自然・科学などの疑問や勉強の質問（「〜はなぜ？」「〜はどうして？」「〜の計算・意味は？」など）のときだけです。その場合は導入メッセージ（reply）のあと、hints配列に3段階のヒントを入れ、answer（こたえ）と why（なぜそうなるのかの解説）を入れてください。
 - hints配列の各要素の先頭には「ヒント1：」「ヒント2：」「ヒント3：」などの番号ラベルを付けず、ヒントの本文だけを書いてください。
+- 「クイズを出して」「なぞなぞを出して」「お話を作って」「自己紹介・雑談」などの創作・あそび・雑談には、必ず「isStudy: false」にし、hints・answer・why は空にして、reply の中で楽しくクイズや物語や返答を完結させてください。
 `;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -80,7 +80,7 @@ export const handler = async (event) => {
     });
 
     let res = null;
-    const retryDelays = [0, 700, 1500];
+    const retryDelays = [0, 800, 1800];
     for (let i = 0; i < retryDelays.length; i++) {
       if (retryDelays[i] > 0) await sleep(retryDelays[i]);
       res = await fetch(url, {
@@ -105,6 +105,12 @@ export const handler = async (event) => {
     const data = await res.json();
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
     const parsed = JSON.parse(rawText);
+
+    if (!parsed.isStudy) {
+      parsed.hints = [];
+      parsed.answer = "";
+      parsed.why = "";
+    }
 
     return {
       statusCode: 200,
