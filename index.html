@@ -198,6 +198,80 @@
       to { opacity: 1; transform: scale(1); }
     }
 
+    /* スクロール不要！画面を横切るレアキャラ演出レイヤー */
+    .flyover-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .flyover-runner {
+      position: absolute;
+      bottom: 132px;
+      left: -130px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .flyover-runner.run-zbot {
+      display: flex;
+      animation: flyAcross 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .flyover-runner.run-real {
+      display: flex;
+      bottom: 136px;
+      animation: flyAcrossSlow 4.2s ease-in-out forwards;
+    }
+
+    @keyframes flyAcross {
+      0% {
+        transform: translateX(-140px) translateY(0) rotate(-3deg);
+      }
+      25% {
+        transform: translateX(25vw) translateY(-14px) rotate(4deg);
+      }
+      50% {
+        transform: translateX(50vw) translateY(0) rotate(-3deg);
+      }
+      75% {
+        transform: translateX(75vw) translateY(-12px) rotate(3deg);
+      }
+      100% {
+        transform: translateX(calc(100vw + 180px)) translateY(0) rotate(0deg);
+      }
+    }
+
+    @keyframes flyAcrossSlow {
+      0% {
+        transform: translateX(-180px) translateY(0);
+      }
+      20% {
+        transform: translateX(18vw) translateY(-8px);
+      }
+      80% {
+        transform: translateX(72vw) translateY(-6px);
+      }
+      100% {
+        transform: translateX(calc(100vw + 240px)) translateY(0);
+      }
+    }
+
+    .flyover-tag {
+      background: rgba(15, 23, 42, 0.9);
+      color: #fde047;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #fde047;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+
     .chat-log {
       flex: 1;
       display: flex;
@@ -421,6 +495,62 @@
   </style>
 </head>
 <body>
+  <!-- スクロールしなくても画面を横切るレアキャラ演出 -->
+  <div class="flyover-layer" aria-hidden="true">
+    <div class="flyover-runner" id="flyoverRunner">
+      <div id="flyZBotWrap" style="display:none; align-items:center; gap:8px;">
+        <svg width="86" height="86" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60,26 C60,12 74,8 76,16 C78,22 68,24 66,18" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <rect x="34" y="26" width="52" height="32" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
+          <circle cx="48" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="72" cy="39" r="5" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="48" cy="39" r="1.8" fill="#1e293b"/>
+          <circle cx="72" cy="39" r="1.8" fill="#1e293b"/>
+          <path d="M44,50 L49,47 L54,50 L60,47 L66,50 L71,47 L76,50" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+          <path d="M34,68 C22,66 24,76 14,74 C8,72 10,82 18,82" fill="none" stroke="#1e293b" stroke-width="2.6"/>
+          <path d="M86,68 C98,66 96,76 106,74 C112,72 110,82 102,82" fill="none" stroke="#1e293b" stroke-width="2.6"/>
+          <rect x="38" y="60" width="44" height="12" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/>
+          <rect x="38" y="72" width="44" height="12" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+          <rect x="38" y="84" width="44" height="12" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+          <text x="60" y="71" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">Z</text>
+          <line x1="48" y1="96" x2="46" y2="112" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="72" y1="96" x2="74" y2="112" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="flyover-tag" id="flyZBotTag">★ レア（10回に1回）Zロボ とうじょう！ ★</span>
+      </div>
+
+      <div id="flyRealOwlWrap" style="display:none; align-items:center; gap:8px;">
+        <svg width="86" height="86" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="flyFeatherGrad" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#a16207"/>
+              <stop offset="55%" stop-color="#5c3a21"/>
+              <stop offset="100%" stop-color="#29170b"/>
+            </radialGradient>
+            <radialGradient id="flyEyeIris" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="70%" stop-color="#eab308"/>
+              <stop offset="100%" stop-color="#854d0e"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="50" cy="54" rx="34" ry="38" fill="url(#flyFeatherGrad)"/>
+          <polygon points="22,26 15,8 34,20" fill="#451a03"/>
+          <polygon points="78,26 85,8 66,20" fill="#451a03"/>
+          <circle cx="36" cy="44" r="14" fill="#d6c7b2" opacity="0.88"/>
+          <circle cx="64" cy="44" r="14" fill="#d6c7b2" opacity="0.88"/>
+          <circle cx="36" cy="44" r="9" fill="url(#flyEyeIris)"/>
+          <circle cx="64" cy="44" r="9" fill="url(#flyEyeIris)"/>
+          <circle cx="36" cy="44" r="4.5" fill="#090d16"/>
+          <circle cx="64" cy="44" r="4.5" fill="#090d16"/>
+          <circle cx="33.5" cy="41.5" r="1.8" fill="#ffffff"/>
+          <circle cx="61.5" cy="41.5" r="1.8" fill="#ffffff"/>
+          <polygon points="50,47 45,57 55,57" fill="#334155"/>
+        </svg>
+        <span class="flyover-tag" id="flyRealOwlTag">★ 超レア（20回に1回）リアルフクロウ！ ★</span>
+      </div>
+    </div>
+  </div>
+
   <header>
     <button type="button" class="btn-new" id="newChatBtn">＋ あたらしく はなす</button>
     <div class="header-controls">
@@ -553,6 +683,8 @@
         rareToggle: "レア確認",
         testZBot: "10回レア：Zロボ",
         testRealOwl: "20回レア：リアルフクロウ",
+        flyZBotTag: "★ レア（10回に1回）Zロボ とうじょう！ ★",
+        flyRealOwlTag: "★ 超レア（20回に1回）リアルフクロウ！ ★",
         realOwlTitle: "★ 超レア（20回に1回）！リアルフクロウ ★",
         realOwlSub: "「ホウ……森の奥から やってきたぞ。」",
         welcomeTitle: "なんでも きいてね！",
@@ -563,6 +695,8 @@
         voiceListening: "🎤 きいているよ...",
         sendBtn: "おくる",
         thinking: "ホーホッホ！いま かんがえているよ……",
+        busyNotice: "ホーホッホ！いま ちょっと こんざつ中だよ！すこし まってから、もういちど「おくる」を おしてみてね！",
+        retryNotice: "ホーホッホ！うまく つながらなかったみたい。すこし まってから、もういちど「おくる」を おしてみてね！",
         hintIntro: "まずは じぶんで かんがえてみよう！（下のボタンで ヒント1 を みてね）",
         nextHintBtn: "ヒントを みる",
         revealBtn: "こたえと かいせつを みる"
@@ -574,6 +708,8 @@
         rareToggle: "れあ かくにん",
         testZBot: "10かいれあ：Zろぼ",
         testRealOwl: "20かいれあ：りあるふくろう",
+        flyZBotTag: "★ れあ（10かいに 1かい）Zろぼ とうじょう！ ★",
+        flyRealOwlTag: "★ ちょうれあ（20かいに 1かい）りあるふくろう！ ★",
         realOwlTitle: "★ ちょうれあ（20かいに 1かい）！りあるふくろう ★",
         realOwlSub: "「ほう……もりの おくから やってきたぞ。」",
         welcomeTitle: "なんでも きいてね！",
@@ -584,6 +720,8 @@
         voiceListening: "🎤 きいているよ...",
         sendBtn: "おくる",
         thinking: "ほーほっほ！いま かんがえているよ……",
+        busyNotice: "ほーほっほ！いま ちょっと こんざつちゅうだよ！すこし まってから、もういちど「おくる」を おしてみてね！",
+        retryNotice: "ほーほっほ！うまく つながらなかったみたい。すこし まってから、もういちど「おくる」を おしてみてね！",
         hintIntro: "まずは じぶんで かんがえてみよう！（したの ぼたんで ひんと1 を みてね）",
         nextHintBtn: "ひんとを みる",
         revealBtn: "こたえと かいせつを みる"
@@ -637,6 +775,9 @@
     const realOwlBox = document.getElementById("realOwlBox");
     const rareTestToggleBtn = document.getElementById("rareTestToggleBtn");
     const rareTestBar = document.getElementById("rareTestBar");
+    const flyoverRunner = document.getElementById("flyoverRunner");
+    const flyZBotWrap = document.getElementById("flyZBotWrap");
+    const flyRealOwlWrap = document.getElementById("flyRealOwlWrap");
 
     function applyLanguageMode() {
       const dict = isHiragana ? UI_TEXT.kana : UI_TEXT.normal;
@@ -646,6 +787,8 @@
       rareTestToggleBtn.textContent = dict.rareToggle;
       document.getElementById("testZBotBtn").textContent = dict.testZBot;
       document.getElementById("testRealOwlBtn").textContent = dict.testRealOwl;
+      document.getElementById("flyZBotTag").textContent = dict.flyZBotTag;
+      document.getElementById("flyRealOwlTag").textContent = dict.flyRealOwlTag;
       document.getElementById("realOwlTitle").textContent = dict.realOwlTitle;
       document.getElementById("realOwlSub").textContent = dict.realOwlSub;
       document.getElementById("welcomeTitle").textContent = dict.welcomeTitle;
@@ -656,6 +799,29 @@
       const vBtn = document.getElementById("voiceBtn");
       if (vBtn && !vBtn.classList.contains("listening")) {
         vBtn.textContent = dict.voiceBtn;
+      }
+    }
+
+    function launchFlyover(type) {
+      flyoverRunner.classList.remove("run-zbot", "run-real");
+      flyZBotWrap.style.display = "none";
+      flyRealOwlWrap.style.display = "none";
+      void flyoverRunner.offsetWidth;
+
+      if (type === "real") {
+        flyRealOwlWrap.style.display = "flex";
+        flyoverRunner.classList.add("run-real");
+        setTimeout(() => {
+          flyoverRunner.classList.remove("run-real");
+          flyRealOwlWrap.style.display = "none";
+        }, 4300);
+      } else if (type === "zbot") {
+        flyZBotWrap.style.display = "flex";
+        flyoverRunner.classList.add("run-zbot");
+        setTimeout(() => {
+          flyoverRunner.classList.remove("run-zbot");
+          flyZBotWrap.style.display = "none";
+        }, 3700);
       }
     }
 
@@ -671,6 +837,7 @@
       if (isRealOwl) {
         characterRunner.style.display = "none";
         realOwlBox.classList.add("show");
+        launchFlyover("real");
         setTimeout(() => {
           realOwlBox.classList.remove("show");
           characterRunner.style.display = "block";
@@ -681,6 +848,7 @@
       if (isZRobot) {
         owlProfSvg.style.display = "none";
         zRobotSvg.style.display = "block";
+        launchFlyover("zbot");
       }
 
       characterRunner.classList.remove("wave");
@@ -811,7 +979,12 @@
         }
       } catch (err) {
         loadingBubble.remove();
-        appendMessage("bot", `【接続エラー確認用】\n${err.message}`);
+        const msg = String(err && err.message ? err.message : "");
+        if (msg.includes("503") || msg.includes("429") || msg.includes("UNAVAILABLE") || msg.includes("high demand")) {
+          appendMessage("bot", dict.busyNotice, { safeNotice: true });
+        } else {
+          appendMessage("bot", dict.retryNotice, { safeNotice: true });
+        }
       }
     }
 
