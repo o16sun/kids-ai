@@ -233,6 +233,17 @@
       line-height: 1.75;
     }
 
+    .privacy-note {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #92400e;
+      font-weight: 700;
+    }
+
     .msg {
       max-width: 92%;
       padding: 14px 16px;
@@ -519,6 +530,7 @@
           なぞなぞ・どうぶつクイズ・お話づくり・自由研究・べんきょうの質問まで、自由にどうぞ。<br />
           べんきょうの質問は、いきなり答えを出さず <strong>ヒント1 → ヒント2 → ヒント3</strong> のあとで、<strong>こたえと「なぜそうなるか」の解説</strong>を教えるよ！
         </p>
+        <div class="privacy-note" id="privacyNote">※ じぶんの名前・住所・学校名などの個人情報は 書かないでね！</div>
       </div>
     </section>
 
@@ -547,6 +559,7 @@
         realOwlSub: "「ホウ……森の奥から やってきたぞ。」",
         welcomeTitle: "なんでも きいてね！",
         welcomeHtml: `なぞなぞ・どうぶつクイズ・お話づくり・自由研究・べんきょうの質問まで、自由にどうぞ。<br />べんきょうの質問は、いきなり答えを出さず <strong>ヒント1 → ヒント2 → ヒント3</strong> のあとで、<strong>こたえと「なぜそうなるか」の解説</strong>を教えるよ！`,
+        privacyNote: "※ じぶんの名前・住所・学校名などの個人情報は 書かないでね！",
         placeholder: "ここに なんでも かいてね！改行したいときは Enter を押して、送るときは「おくる」を押してね。（例：「なんで空は青いの？」「どうぶつクイズ出して」「きょうりゅうのお話作って」）",
         voiceBtn: "🎤 声で入力",
         voiceListening: "🎤 きいているよ...",
@@ -567,6 +580,7 @@
         realOwlSub: "「ほう……もりの おくから やってきたぞ。」",
         welcomeTitle: "なんでも きいてね！",
         welcomeHtml: `なぞなぞ・どうぶつくいず・おはなしづくり・じゆうけんきゅう・べんきょうの しつもんまで、じゆうに どうぞ。<br />べんきょうの しつもんは、いきなり こたえを ださず <strong>ひんと1 → ひんと2 → ひんと3</strong> の あとで、<strong>こたえと「なぜ そうなるか」の かいせつ</strong>を おしえるよ！`,
+        privacyNote: "※ じぶんの なまえ・じゅうしょ・がっこうめい などの こじんじょうほうは かかないでね！",
         placeholder: "ここに なんでも かいてね！かいぎょう したいときは Enter を おして、おくるときは「おくる」を おしてね。（れい：「なんで そらは あおいの？」「どうぶつくいず だして」「きょうりゅうの おはなし つくって」）",
         voiceBtn: "🎤 こえで にゅうりょく",
         voiceListening: "🎤 きいているよ...",
@@ -628,6 +642,7 @@
       document.getElementById("realOwlSub").textContent = dict.realOwlSub;
       document.getElementById("welcomeTitle").textContent = dict.welcomeTitle;
       document.getElementById("welcomeDesc").innerHTML = dict.welcomeHtml;
+      document.getElementById("privacyNote").textContent = dict.privacyNote;
       promptInput.placeholder = dict.placeholder;
       sendBtn.textContent = dict.sendBtn;
       const vBtn = document.getElementById("voiceBtn");
@@ -739,77 +754,6 @@
       return div;
     }
 
-    // ローカルフォールバック応答（API未設定・オフライン時用）
-    function buildLocalFallback(userText) {
-      const isStudy =
-        /なぜ|なんで|どうして|理由|計算|かけ算|わり算|足し算|引き算|分数|小数|漢字|意味|とは|公式|実験|理科|算数|社会/.test(userText);
-
-      if (isStudy) {
-        if (userText.includes("空") && userText.includes("青")) {
-          return {
-            isSafe: true,
-            isStudy: true,
-            reply: isHiragana
-              ? "ほーほっほ！いい ぎもんだね！いきなり こたえを いわずに、いっしょに たどってみよう。"
-              : "ホーホッホ！いい ぎもんだね！いきなり 答えを 言わずに、いっしょに たどってみよう。",
-            hints: isHiragana
-              ? [
-                  "たいようの ひかりには、いろんな いろが まざっているよ。にじの いろを おもいだしてみよう！",
-                  "そらには とても ちいさい くうきの つぶが たくさん うかんでいるよ。",
-                  "ひかりの なかでも、なみが みじかくて ちらばりやすい いろは どれかな？"
-                ]
-              : [
-                  "たいようの 光には、いろんな 色が まざっているよ。にじの 色を おもいだしてみよう！",
-                  "空には とても 小さい 空気の つぶが たくさん うかんでいるよ。",
-                  "光の 中でも、波が 短くて ちらばりやすい 色は どれかな？"
-                ],
-            answer: isHiragana
-              ? "そらは「あおい ひかり」が くうきの つぶに ぶつかって、そらいっぱいに ちらばるから あおく みえるよ。"
-              : "空は「青い光」が 空気の つぶに ぶつかって、空いっぱいに ちらばるから 青く みえるよ。",
-            why: isHiragana
-              ? "たいようの ひかりには あかや きいろや あおなど、いろいろな いろの ひかりが ふくまれています。そのなかでも あおっぽい ひかりは なみが みじかく、くうきちゅうの ちいさな つぶに ぶつかると しほうはっぽうに ちらばりやすいため、わたしたちの めには そらが あおく みえるのです。"
-              : "太陽の光には赤や黄色や青など、いろいろな色の光がふくまれています。その中でも青っぽい光は波が短く、空気中の小さな気体のつぶにぶつかると四方八方に散らばりやすいため、わたしたちの目には空が青く見えるのです。"
-          };
-        }
-
-        return {
-          isSafe: true,
-          isStudy: true,
-          reply: isHiragana
-            ? "ほーほっほ！べんきょうの しつもんだね！まずは ひんとから じゅんばんに かんがえてみよう！"
-            : "ホーホッホ！べんきょうの 質問だね！まずは ヒントから じゅんばんに 考えてみよう！",
-          hints: isHiragana
-            ? [
-                "もんだいの なかにある「だいじな ことば」や「すうじ」に まるを つけて みよう。",
-                "すでに しっている るーるや、まえに にた もんだいを といたときの やりかたを おもいだそう。",
-                "「なぜ？」を ひとつ じゅんばんに わけると、みちすじが みえやすくなるよ！"
-              ]
-            : [
-                "もんだいの 中にある「だいじな ことば」や「数字」に まるを つけて みよう。",
-                "すでに 知っている ルールや、まえに 似た 問題を といたときの やり方を 思い出そう。",
-                "「なぜ？」を ひとつ じゅんばんに 分けると、みちすじが 見えやすくなるよ！"
-              ],
-          answer: isHiragana
-            ? "じょうけんを ひとつずつ せいりして くらべると、こたえに たどりつけるよ。"
-            : "条件を ひとつずつ 整理して くらべると、答えに たどりつけるよ。",
-          why: isHiragana
-            ? "むずかしい もんだいも、「わかっていること」と「たずねられていること」に わけて じゅんばんに かんがえることで、りゆうまで しっかり りかいできるようになります。"
-            : "むずかしい問題も、「わかっていること」と「たずねられていること」に分けて順番に考えることで、理由（なぜそうなるか）までしっかり理解できるようになります。"
-        };
-      }
-
-      return {
-        isSafe: true,
-        isStudy: false,
-        reply: isHiragana
-          ? `ほーほっほ！「${userText}」だね！おもしろい てーまだ！\nもっと くわしく しりたい ところや、つぎに やってみたい ことが あったら いつでも おしえてね！`
-          : `ホーホッホ！「${userText}」だね！おもしろい テーマだ！\nもっと くわしく 知りたい ところや、つぎに やってみたい ことが あったら いつでも 教えてね！`,
-        hints: [],
-        answer: "",
-        why: ""
-      };
-    }
-
     async function requestAIReply(userText) {
       if (!isSafeInput(userText)) {
         appendMessage("bot", getTooYoungMessage(isHiragana), { safeNotice: true });
@@ -830,8 +774,10 @@
           })
         });
 
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        if (!res.ok) {
+          throw new Error(`${data.error || res.status}: ${data.detail || ""}`);
+        }
         loadingBubble.remove();
 
         if (data.isSafe === false) {
@@ -854,24 +800,9 @@
         } else {
           appendMessage("bot", replyText);
         }
-      } catch (_err) {
-        // Netlify Functions未設定やローカル閲覧時はフォールバックで応答
+      } catch (err) {
         loadingBubble.remove();
-        const fallback = buildLocalFallback(userText);
-        conversationHistory.push({ role: "user", text: userText });
-        conversationHistory.push({ role: "model", text: fallback.reply });
-
-        if (fallback.isStudy) {
-          appendMessage("bot", fallback.reply, {
-            studyData: {
-              hints: fallback.hints,
-              answer: fallback.answer,
-              why: fallback.why
-            }
-          });
-        } else {
-          appendMessage("bot", fallback.reply);
-        }
+        appendMessage("bot", `【接続エラー確認用】\n${err.message}`);
       }
     }
 
