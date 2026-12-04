@@ -11,6 +11,8 @@ const SYSTEM_SAFETY_PROMPT = `
 - まず導入メッセージのあと、「ヒント1」「ヒント2」「ヒント3」の3段階で考え方をガイドし、最後に「こたえ」と「なぜそうなるのかの解説」をわかりやすくまとめてください。
 `;
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export const handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: JSON.stringify({ error: "Method Not Allowed" }) };
@@ -57,22 +59,31 @@ export const handler = async (event) => {
     ];
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: SYSTEM_SAFETY_PROMPT + kanaInstruction }]
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.7,
-          responseMimeType: "application/json",
-          responseSchema
-        }
-      })
+    const bodyStr = JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: SYSTEM_SAFETY_PROMPT + kanaInstruction }]
+      },
+      contents,
+      generationConfig: {
+        temperature: 0.7,
+        responseMimeType: "application/json",
+        responseSchema
+      }
     });
+
+    let res = null;
+    const retryDelays = [0, 700, 1500];
+    for (let i = 0; i < retryDelays.length; i++) {
+      if (retryDelays[i] > 0) await sleep(retryDelays[i]);
+      res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: bodyStr
+      });
+      if (res.ok || (res.status !== 503 && res.status !== 429)) {
+        break;
+      }
+    }
 
     if (!res.ok) {
       const errText = await res.text();
