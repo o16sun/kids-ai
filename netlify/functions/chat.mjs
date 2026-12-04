@@ -7,7 +7,7 @@ const SYSTEM_SAFETY_PROMPT = `
 - 該当する場合は必ず「ホーホッホ！そのお話は、もうちょっと大人になってからにしようね！ほかに知りたいことや、なぞなぞ・勉強の質問があったらなんでも聞いてね！」とやさしくかわしてください。
 
 【勉強の質問への答え方】
-- 勉強・理科・算数・国語・社会・自由研究などの「なぜ？」「どう解くの？」という質問には、いきなり答えを出さないでください。
+- 勉強・理科・算数・国語・社会・自由研究・科学の疑問などの質問には、いきなり答えを出さないでください。
 - まず導入メッセージのあと、「ヒント1」「ヒント2」「ヒント3」の3段階で考え方をガイドし、最後に「こたえ」と「なぜそうなるのかの解説」をわかりやすくまとめてください。
 `;
 
@@ -21,7 +21,7 @@ export const handler = async (event) => {
     return {
       statusCode: 500,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ error: "GEMINI_API_KEY is not configured" })
+      body: JSON.stringify({ error: "API_KEY_MISSING", detail: "Netlifyの環境変数 GEMINI_API_KEY が読み込めていません" })
     };
   }
 
@@ -38,31 +38,12 @@ export const handler = async (event) => {
     const responseSchema = {
       type: "OBJECT",
       properties: {
-        isSafe: {
-          type: "BOOLEAN",
-          description: "不適切・未成年閲覧不可の話題ならfalse、安全ならtrue"
-        },
-        isStudy: {
-          type: "BOOLEAN",
-          description: "勉強・疑問・理由・計算などヒント3段階＋解説で導くべき質問ならtrue、雑談・クイズ・物語ならfalse"
-        },
-        reply: {
-          type: "STRING",
-          description: "フクロウ博士の返答本文（isStudyがtrueの場合は導入の一言、isSafeがfalseの場合はやさしくかわす言葉）"
-        },
-        hints: {
-          type: "ARRAY",
-          items: { type: "STRING" },
-          description: "isStudyがtrueのときの段階的ヒント3つ（ヒント1, ヒント2, ヒント3）。それ以外は空配列"
-        },
-        answer: {
-          type: "STRING",
-          description: "isStudyがtrueのときの最終的なこたえ。それ以外は空文字"
-        },
-        why: {
-          type: "STRING",
-          description: "isStudyがtrueのときの『なぜそうなるのか』のわかりやすい解説。それ以外は空文字"
-        }
+        isSafe: { type: "BOOLEAN" },
+        isStudy: { type: "BOOLEAN" },
+        reply: { type: "STRING" },
+        hints: { type: "ARRAY", items: { type: "STRING" } },
+        answer: { type: "STRING" },
+        why: { type: "STRING" }
       },
       required: ["isSafe", "isStudy", "reply", "hints", "answer", "why"]
     };
@@ -72,10 +53,7 @@ export const handler = async (event) => {
         role: item.role === "user" ? "user" : "model",
         parts: [{ text: item.text }]
       })),
-      {
-        role: "user",
-        parts: [{ text: message }]
-      }
+      { role: "user", parts: [{ text: message }] }
     ];
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -101,7 +79,7 @@ export const handler = async (event) => {
       return {
         statusCode: res.status,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ error: "Gemini API error", detail: errText })
+        body: JSON.stringify({ error: `GEMINI_HTTP_${res.status}`, detail: errText })
       };
     }
 
@@ -118,7 +96,7 @@ export const handler = async (event) => {
     return {
       statusCode: 500,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ error: "Server error", detail: String(err) })
+      body: JSON.stringify({ error: "SERVER_EXCEPTION", detail: String(err) })
     };
   }
 };
