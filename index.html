@@ -313,6 +313,69 @@
       font-weight: 700;
     }
 
+    /* 保護者向け案内（折りたたみ） */
+    .parent-guide {
+      margin-top: 12px;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .parent-guide summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .parent-guide summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .parent-guide summary::after {
+      content: "▼ ひらく";
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .parent-guide[open] summary::after {
+      content: "▲ とじる";
+    }
+
+    .parent-guide-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #475569;
+    }
+
+    .parent-guide-body ul {
+      margin: 8px 0 6px;
+      padding-left: 18px;
+    }
+
+    .parent-guide-body li {
+      margin-bottom: 4px;
+    }
+
+    .parent-guide-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
     .msg {
       max-width: 92%;
       padding: 14px 16px;
@@ -651,6 +714,19 @@
           べんきょうの質問は、いきなり答えを出さず <strong>ヒント1 → ヒント2 → ヒント3</strong> のあとで、<strong>こたえと「なぜそうなるか」の解説</strong>を教えるよ！
         </p>
         <div class="privacy-note" id="privacyNote">※ じぶんの名前・住所・学校名などの個人情報は 書かないでね！</div>
+
+        <details class="parent-guide" id="parentGuide">
+          <summary id="parentGuideSummary">🛡️ おうちのひとへ（安全設計・しくみのご案内）</summary>
+          <div class="parent-guide-body" id="parentGuideBody">
+            <ul>
+              <li><strong>ベース技術：</strong>会話やヒントの生成には、Google の <strong>Gemini API</strong> を利用しています。</li>
+              <li><strong>安全ガード：</strong>成人向け・暴力・危険・自傷・ギャンブル等の不適切な話題には答えないようフィルターを設定しています。</li>
+              <li><strong>プライバシー：</strong>アカウント登録・外部広告リンクはなく、個人情報を入力しないよう画面内で注意喚起を行っています。</li>
+              <li><strong>学びの工夫：</strong>勉強や理科・算数の疑問はすぐ答えを出さず、3段階のヒントで「自分で考える力」をサポートします。</li>
+            </ul>
+            <div class="parent-guide-note">※ AIの性質上、まれに表現や読み仮名のゆれが出ることがあります。最初はぜひ保護者の方と一緒にご利用ください。</div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -690,6 +766,14 @@
         welcomeTitle: "なんでも きいてね！",
         welcomeHtml: `なぞなぞ・どうぶつクイズ・お話づくり・自由研究・べんきょうの質問まで、自由にどうぞ。<br />べんきょうの質問は、いきなり答えを出さず <strong>ヒント1 → ヒント2 → ヒント3</strong> のあとで、<strong>こたえと「なぜそうなるか」の解説</strong>を教えるよ！`,
         privacyNote: "※ じぶんの名前・住所・学校名などの個人情報は 書かないでね！",
+        parentSummary: "🛡️ おうちのひとへ（安全設計・しくみのご案内）",
+        parentBodyHtml: `<ul>
+          <li><strong>ベース技術：</strong>会話やヒントの生成には、Google の <strong>Gemini API</strong> を利用しています。</li>
+          <li><strong>安全ガード：</strong>成人向け・暴力・危険・自傷・ギャンブル等の不適切な話題には答えないようフィルターを設定しています。</li>
+          <li><strong>プライバシー：</strong>アカウント登録・外部広告リンクはなく、個人情報を入力しないよう画面内で注意喚起を行っています。</li>
+          <li><strong>学びの工夫：</strong>勉強や理科・算数の疑問はすぐ答えを出さず、3段階のヒントで「自分で考える力」をサポートします。</li>
+        </ul>
+        <div class="parent-guide-note">※ AIの性質上、まれに表現や読み仮名のゆれが出ることがあります。最初はぜひ保護者の方と一緒にご利用ください。</div>`,
         placeholder: "ここに なんでも かいてね！改行したいときは Enter を押して、送るときは「おくる」を押してね。（例：「なんで空は青いの？」「どうぶつクイズ出して」「きょうりゅうのお話作って」）",
         voiceBtn: "🎤 声で入力",
         voiceListening: "🎤 きいているよ...",
@@ -715,6 +799,14 @@
         welcomeTitle: "なんでも きいてね！",
         welcomeHtml: `なぞなぞ・どうぶつくいず・おはなしづくり・じゆうけんきゅう・べんきょうの しつもんまで、じゆうに どうぞ。<br />べんきょうの しつもんは、いきなり こたえを ださず <strong>ひんと1 → ひんと2 → ひんと3</strong> の あとで、<strong>こたえと「なぜ そうなるか」の かいせつ</strong>を おしえるよ！`,
         privacyNote: "※ じぶんの なまえ・じゅうしょ・がっこうめい などの こじんじょうほうは かかないでね！",
+        parentSummary: "🛡️ おうちの ひとへ（あんぜん せっけい・しくみの ごあんない）",
+        parentBodyHtml: `<ul>
+          <li><strong>べーす ぎじゅつ：</strong>かいわや ひんとの せいせいには、Google の <strong>Gemini API</strong> を りようしています。</li>
+          <li><strong>あんぜん がーど：</strong>せいじんむけ・ぼうりょく・きけん・じしょう・ぎゃんぶる などの ふてきせつな わだいには こたえないよう せっていしています。</li>
+          <li><strong>ぷらいばしー：</strong>あかうんと とうろくや こうこくりんくは なく、こじんじょうほうを かかないよう がめんないで ちゅういしています。</li>
+          <li><strong>まなびの くふう：</strong>べんきょうや りか・さんすうの ぎもんは すぐ こたえを ださず、3だんかいの ひんとで「じぶんで かんがえる ちから」を さぽーとします。</li>
+        </ul>
+        <div class="parent-guide-note">※ AIの せいしつじょう、まれに ひょうげんや よみがなの ゆれが でることが あります。さいしょは ぜひ ほごしゃの かたと いっしょに ごりようください。</div>`,
         placeholder: "ここに なんでも かいてね！かいぎょう したいときは Enter を おして、おくるときは「おくる」を おしてね。（れい：「なんで そらは あおいの？」「どうぶつくいず だして」「きょうりゅうの おはなし つくって」）",
         voiceBtn: "🎤 こえで にゅうりょく",
         voiceListening: "🎤 きいているよ...",
@@ -794,6 +886,8 @@
       document.getElementById("welcomeTitle").textContent = dict.welcomeTitle;
       document.getElementById("welcomeDesc").innerHTML = dict.welcomeHtml;
       document.getElementById("privacyNote").textContent = dict.privacyNote;
+      document.getElementById("parentGuideSummary").textContent = dict.parentSummary;
+      document.getElementById("parentGuideBody").innerHTML = dict.parentBodyHtml;
       promptInput.placeholder = dict.placeholder;
       sendBtn.textContent = dict.sendBtn;
       const vBtn = document.getElementById("voiceBtn");
