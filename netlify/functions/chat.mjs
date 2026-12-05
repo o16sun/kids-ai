@@ -11,6 +11,7 @@ const SYSTEM_SAFETY_PROMPT = `
 - 特に以下のような読み間違いに注意してください：
   ・「虹」は「にじ」（「のじ」ではない）
   ・「空間」は「くうかん」（「くんかん」ではない）
+  ・「問題」は「もんだい」（「きょんだい」など誤った読み方は絶対にしない）
 - 読み仮名をつけるときは、必ず正しい読みになっているか頭の中で確認してから書いてください。
 
 【isStudy と 3段階ヒントの使い分け】
@@ -20,6 +21,34 @@ const SYSTEM_SAFETY_PROMPT = `
 `;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const MISREAD_REPLACEMENTS = [
+  [/きょんだい/g, "もんだい"],
+  [/のじ(?=[（(虹\s、。！？」）]|$)/g, "にじ"],
+  [/くんかん(?=[（(空間\s、。！？」）]|$)/g, "くうかん"]
+];
+
+function sanitizeJapaneseText(value) {
+  if (typeof value !== "string") return value;
+  let out = value;
+  for (const [pattern, replacement] of MISREAD_REPLACEMENTS) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
+function sanitizePayload(parsed) {
+  if (!parsed || typeof parsed !== "object") return parsed;
+  return {
+    ...parsed,
+    reply: sanitizeJapaneseText(parsed.reply || ""),
+    hints: Array.isArray(parsed.hints)
+      ? parsed.hints.map((h) => sanitizeJapaneseText(h))
+      : [],
+    answer: sanitizeJapaneseText(parsed.answer || ""),
+    why: sanitizeJapaneseText(parsed.why || "")
+  };
+}
 
 export const handler = async (event) => {
   if (event.httpMethod !== "POST") {
@@ -112,10 +141,12 @@ export const handler = async (event) => {
       parsed.why = "";
     }
 
+    const cleaned = sanitizePayload(parsed);
+
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(parsed)
+      body: JSON.stringify(cleaned)
     };
   } catch (err) {
     return {
